@@ -18,8 +18,8 @@ This table shows the fields included in the original use case's metadata export 
 | comments | _na_ | _na_ | unpredictable values; field was used for author bios in original dataset, see Added Fields below |
 | fulltext_url | //article/submission_file/href/@src | _na_ | field included but blank in original dataset - values added during cleanup |
 | peer_reviewed	| _na_ | _na_ | no appropriate mapping destination |
-| publication_date | //article/@date_published | //issue/date_published issue/issue_identification/year | REQUIRED for all records; OJS requires YYYY-MM-DD format |
-| rights | //article/copyrightYear article/copyrightHolder | _na_ | XSLT expects "© YYYY Name" pattern |
+| publication_date | //article/@date_published | //issue/date_published //issue/issue_identification/year | REQUIRED for all records; OJS requires YYYY-MM-DD format |
+| rights | //article/copyrightYear //article/copyrightHolder | _na_ | XSLT expects "© YYYY Name" pattern |
 | license_statement | _na_ | _na_ | field included but blank in original dataset |
 | filename | _na_ | _na_ |  |
 | erratum | _na_ | _na_ | no appropriate mapping destination |	
