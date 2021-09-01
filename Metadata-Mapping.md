@@ -1,6 +1,6 @@
 ### Metadata Mapping
 
-This table shows the fields included in the original use case's metadata export from Digital Commons and the destination OJS 3.1 fields to which they are mapped. Objects with document type “full_issue” became OJS Issues, and all other document types were migrated as OJS Submissions.
+This table shows the fields included in the original use case's metadata export from Digital Commons and the destination OJS 3.1 fields to which they are mapped. Objects with document type “full_issue” became OJS Issues, and all other document types were migrated as OJS Submissions. See the example metadata in the CSV, `bepress_metadata_sample.csv`.
 
 | Bepress Field | OJS XPath - Submissions |	OJS XPath - Issues | Notes |
 | ----- | ----- | ----- | ----- |
@@ -43,9 +43,29 @@ Because there are not many descriptive metadata elements available for Issues in
 
 ### Added Fields
 
-The following fields should or may be added to the exported data, and are included in the XSLT. 
+The following fields should or may be added to the exported data, and are included in the XSLT. See the example metadata in `bepress_metadata_sample.csv`.
 
 - __abstract_cdata__: Use to preserve HTML markup in abstract text. Maps to `article/abstract` or `issue/description`. Optional; XSLT will use the abstract field if abstract_cdata is not present, but ignore abstract if abstract_cdata is present. For values in the abstract_cdata field, concatenate the string `<![CDATA[` + text of abstract field + the string `]]>`. 
     - Google Sheets formula: `=IF(NOT(K2=""),CONCATENATE("<![CDATA[",K2,"]]>"),"")` where K is the "abstract" column 
 - __author1_bio, author2_bio, etc__: Use for biographical information associated with respective authors. Maps to `article/authors/author/biography`. Optional. In original project dataset, this information was found in the comments field and cut/pasted to an authorX_bio column. 
 - __author1_bio_cdata, author2_bio_cdata, etc__: If HTML markup is present in the `author1_bio` field text, use `author1_bio_cdata` etc. as in `abstract_cdata` above. Optional.
+
+### Omitted Fields
+
+The following fields are listed in Bepress' [Digital Commons documentation](https://bepress.com/reference_guide_dc/batch-upload-export-revise/) as "Common Fields for Batch Upload and Revise," but were not included in the original project's exported data. Lacking sample data, these have not been mapped to the OJS Native XML Schema. 
+
+* author1_is_corporate
+* acknowledgments
+* create_openurl
+* custom_citation
+* degree_name
+* degree_type
+* department
+* embargo_date 
+* identifier
+* latitude
+* longitude
+* multimedia_url
+* multimedia_format
+* season
+* subject_area
